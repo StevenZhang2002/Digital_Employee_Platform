@@ -1,0 +1,21 @@
+# 操作系统 / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# 开发工具的会话数据
+.dsh/
+
+# 前端
+FE/node_modules/
+FE/dist/
+FE/.npm-cache/
+FE/coverage/
+FE/*.local
+FE/.env.local
+FE/.env.*.local
+
+# 后端构建产物
+BE/**/target/
+*.log

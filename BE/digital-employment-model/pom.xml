@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.digital.employment</groupId>
+        <artifactId>digital-employment-platform</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>digital-employment-model</artifactId>
+    <name>digital-employment-model</name>
+    <description>数据模型模块 - 实体类、DTO、VO、枚举</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.digital.employment</groupId>
+            <artifactId>digital-employment-common</artifactId>
+        </dependency>
+
+        <!-- MyBatis-Plus 注解支持 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Bean Validation 注解（供请求 DTO 使用） -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

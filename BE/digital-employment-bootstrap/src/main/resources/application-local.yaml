@@ -1,0 +1,21 @@
+# ============================================
+# 本地开发环境配置
+# ============================================
+
+spring:
+  # PostgreSQL 数据源（本地）
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/digital_employment_platform}
+    username: ${DB_USERNAME:dep_app}
+    password: ${DB_PASSWORD:dep_app_dev}
+
+# 日志配置（本地开发开启详细日志）
+logging:
+  level:
+    com.digital.employment: debug
+    org.springframework.web: info
+  # MyBatis-Plus SQL 日志（仅本地开启）
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

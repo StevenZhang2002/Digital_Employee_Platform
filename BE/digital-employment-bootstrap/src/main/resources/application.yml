@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: digital-employment-platform
+  # 激活 local 环境
+  profiles:
+    active: local
+
+  # 数据库结构迁移。本地数据库已由 db/schema.sql 初始化过，所以以 V1 作为基线，
+  # 之后由 Flyway 应用登录相关增量迁移。
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+
+  # MyBatis-Plus 配置（公共）
+  mybatis-plus:
+    mapper-locations: classpath*:mapper/**/*.xml
+    configuration:
+      map-underscore-to-camel-case: true
+    global-config:
+      db-config:
+        id-type: auto
+        logic-delete-field: deleted
+        logic-delete-value: 1
+        logic-not-delete-value: 0
+
+# AgentScope 配置（根据实际使用的模型提供商填写）
+agentscope:
+  # 示例：DashScope 配置
+  # model:
+  #   provider: dashscope
+  #   api-key: ${DASHSCOPE_API_KEY}
+  # 示例：OpenAI 配置
+  # model:
+  #   provider: openai
+  #   api-key: ${OPENAI_API_KEY}
+
+app:
+  auth:
+    # 登录会话有效期（天）
+    session-ttl-days: 7
+  cors:
+    # 本地前端开发地址（逗号分隔）
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://127.0.0.1:5173,http://localhost:5173}
+    # 本地开发时 Vite 端口可能变化；支持 localhost / 127.0.0.1 与常见局域网地址
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*,http://192.168.*.*:*}
+
+# Actuator 监控
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
